@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-080940-C864-FiniteMonoidCellularAutomataEntropyDichotomyClassification",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Classify the finite monoids $M$ for which every unital monoid cellular automaton on the full shift $M^{\\mathbb{Z}^D}$, in every integer dimension $D\\ge 2$, either is equicontinuous with topological entropy zero or is sensitive to initial conditions with infinite topological entropy.\n\nShow that a finite monoid has this property if and only if every element has a two-sided multiplicative inverse.",
+          "title": "Which finite monoids force the cellular automaton entropy dichotomy?",
+          "value": "The classification gives a necessary and sufficient condition on the alphabet for all of its higher-dimensional unital monoid cellular automata to obey the full entropy dichotomy."
+        },
+        "zh": {
+          "statement": "分类所有具有下述性质的有限幺半群 $M$。在每个整数维数 $D\\ge 2$ 上，全移位 $M^{\\mathbb{Z}^D}$ 的每个保单位元的幺半群元胞自动机，要么等度连续且拓扑熵为零，要么对初始条件敏感且拓扑熵为正无穷。\n\n证明一个有限幺半群具有该性质，当且仅当它的每个元素都有双侧乘法逆元。",
+          "title": "哪些有限幺半群能保证元胞自动机的熵二分？",
+          "value": "该分类给出字母表上的充要条件，刻画何时其所有高维保单位元的幺半群元胞自动机都满足完整的熵二分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Niccolò Castronuovo",
+          "Alberto Dennunzio",
+          "Jarkko Kari",
+          "Luciano Margara"
+        ],
+        "locator": "Section Nine, second research direction, second clause of the final sentence, printed page thirty-two.",
+        "path": "README.md",
+        "prior_credit": "The authors proved the full dichotomy for finite groups in Theorem Six. The accepted Lean proof for the preceding question supplied the two-dimensional Boolean disjunction automaton. The classification extends that construction to every finite monoid containing a nonunit.",
+        "revision": "fd9922488171ed124a39fd356c8d22acb8b2db0f",
+        "sha256": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78"
+      },
+      "state": "preparing",
+      "target_digest": "e3d537e35f9d3af27810da70bee07bfd552fbd55be3d0b12009b17fb78e9ca58"
+    }
+  }
 }
