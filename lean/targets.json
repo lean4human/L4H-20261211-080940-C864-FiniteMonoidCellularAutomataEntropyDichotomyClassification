@@ -24,6 +24,30 @@
           "value": "该分类给出字母表上的充要条件，刻画何时其所有高维保单位元的幺半群元胞自动机都满足完整的熵二分。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included and dimension one is excluded. Time zero is included in both dynamical tests and in traces. The trace at terminal time zero is defined, with entropy evaluated using the positive time tail.",
+        "correspondence": {
+          "conclusion": "The inverse condition is equivalent to the dichotomy holding for every eligible automaton in every eligible dimension. The two branches pair equicontinuity with zero and sensitivity with positive infinity.",
+          "correspondence": "Centered boxes yield a cofinal family of entourages by agreement. For a fixed box, its dynamical balls are trace classes on the full shift, so a minimal dynamical cover counts the same classes as the separated trace count in Proposition Three.",
+          "definitions": "Section Two fixes the product topology, positive translation, and finite local rule. Section Three fixes uniform equicontinuity and sensitivity, and Proposition Three expresses entropy by traces. Remark Three records the unit condition for monoids.",
+          "hypotheses": "The letter space is finite and discrete, with a monoid unit. Dimensions range over all integers at least two. The automaton is a continuous global monoid endomorphism with a finite rule, and it commutes with every translation.",
+          "reviewer": "site-review-F0lZpR8gZ8i6LaT20R3UjfMBZTINjspc7vPKrVuo8LU",
+          "scope": "This is the finite monoid part of the authors’ second clause. Their first clause, on the universal extension to all finite monoids, has a separate portal problem and refutation. Theorem Six supplies the finite group case.",
+          "source_statement": "The second clause of the second research direction in Section Nine, printed page thirty-two of the fixed preprint, asks which algebraic constraints force the dichotomy. The target gives the finite monoid classification under the two-sided inverse criterion."
+        },
+        "dependencies": "The Lean target imports Mathlib and states the proposition directly. The comparison uses Section Two, Section Three and Proposition Three, Theorem Six, and Remark Three of the original paper.",
+        "domains": "The finite alphabet may have one element and need not be commutative. The full shift is all functions from the integer lattice, and the local rule reads a finite set of lattice offsets.",
+        "evidence": {
+          "audit_sha256": "2e80bf142f5ef1149d3ed23616cea67512e33f0137eb40ba296467fe948210b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e8b5687370456010fb479cd7c8ad30bd8779acfefd44dd33142326cf47cb8fd"
+        },
+        "nonvacuity": "Every monoid contains its identity, so the shift is nonempty. The identity automaton has a local rule with the origin as its window and meets the continuity, translation, multiplication, and unit requirements.",
+        "preparer": "site-publication-fd9922488171ed124a39fd356c8d22acb8b2db0f",
+        "reviewer": "site-review-F0lZpR8gZ8i6LaT20R3UjfMBZTINjspc7vPKrVuo8LU",
+        "source_sha256": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78",
+        "target_digest": "e3d537e35f9d3af27810da70bee07bfd552fbd55be3d0b12009b17fb78e9ca58"
+      },
       "source": {
         "authors": [
           "Niccolò Castronuovo",
@@ -37,7 +61,7 @@
         "revision": "fd9922488171ed124a39fd356c8d22acb8b2db0f",
         "sha256": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e3d537e35f9d3af27810da70bee07bfd552fbd55be3d0b12009b17fb78e9ca58"
     }
   }
