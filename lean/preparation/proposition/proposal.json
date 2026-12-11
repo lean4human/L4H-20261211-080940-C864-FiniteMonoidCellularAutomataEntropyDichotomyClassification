@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that a finite monoid has this property if and only if every element has a two-sided multiplicative inverse.",
+      "id": "classification",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A] [Monoid A],\n    (∀ a : A, ∃ b : A, a * b = 1 ∧ b * a = 1) ↔\n      (∀ (D : ℕ), 2 ≤ D →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The alphabet $M$ is a finite monoid with identity $1$ and the discrete topology. Its full shift $X=M^{\\mathbb{Z}^D}$ has the product topology and pointwise multiplication.",
+      "id": "full_shift_and_alphabet",
+      "lean_fragment": "  ∀ (A : Type) [Fintype A] [Monoid A],\n    (∀ a : A, ∃ b : A, a * b = 1 ∧ b * a = 1) ↔\n      (∀ (D : ℕ), 2 ≤ D →\n        letI : UniformSpace A := ⊥\n        let L := Fin D → ℤ\n        let X := L → A\n        ∀ F : X →* X,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cellular automaton here is a continuous map $F:X\\to X$ commuting with every shift $\\sigma^u$, where $(\\sigma^u x)(z)=x(z+u)$. Equivalently it is given by a finite window $W\\subseteq\\mathbb{Z}^D$ and a local rule $f:M^W\\to M$ with $F(x)(z)=f\\big((x(z+w))_{w\\in W}\\big)$. The map $F$ preserves multiplication and the constant identity configuration.",
+      "id": "unital_local_automaton",
+      "lean_fragment": "        ∀ F : X →* X,\n          (∃ (W : Finset L) (rule : (W → A) → A),\n            (F : X → X) = fun x z => rule (fun w => x (z + w.val))) →\n          Continuous (F : X → X) →\n          (∀ (u : L) (x : X), F (fun z => x (z + u)) = fun z => F x (z + u)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the Tychonoff metric $d(x,y)=2^{-\\min\\{\\lVert z\\rVert_\\infty:x(z)\\ne y(z)\\}}$ for distinct configurations and $d(x,x)=0$. Equicontinuity means that for every $\\varepsilon>0$ there exists $\\delta>0$ such that for all $x,y\\in X$ and all $k\\in\\mathbb{N}$, $d(x,y)<\\delta$ implies $d(F^k x,F^k y)<\\varepsilon$.",
+      "id": "equicontinuity",
+      "lean_fragment": "        letI : UniformSpace A := ⊥\n        let L := Fin D → ℤ\n        let X := L → A\n        ∀ F : X →* X,\n          (∃ (W : Finset L) (rule : (W → A) → A),\n            (F : X → X) = fun x z => rule (fun w => x (z + w.val))) →\n          Continuous (F : X → X) →\n          (∀ (u : L) (x : X), F (fun z => x (z + u)) = fun z => F x (z + u)) →\n          (UniformEquicontinuous (fun k : ℕ => (F : X → X)^[k]) ∧\n            Dynamics.coverEntropy F univ = 0) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Sensitivity means that some $\\varepsilon>0$ works for every $x\\in X$ and every $\\delta>0$, in that there exist $y\\in X$ and $k\\in\\mathbb{N}$ with $d(x,y)<\\delta$ and $d(F^k x,F^k y)\\ge\\varepsilon$. Forward time includes $k=0$.",
+      "id": "sensitivity",
+      "lean_fragment": "          ((∃ U ∈ 𝓤 X, ∀ x : X, ∀ V ∈ 𝓤 X, ∃ (y : X) (k : ℕ),\n            (x, y) ∈ V ∧ ((F : X → X)^[k] x, (F : X → X)^[k] y) ∉ U) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The entropy $H(F)$ is taken on the entire full shift. For nonnegative integers $r,t$, let $N_F(r,t)$ count the distinct traces $\\big(F^j(x)|_{[-r,r]^D\\cap\\mathbb{Z}^D}\\big)_{0\\le j\\le t}$ as $x$ ranges over $X$. Then $H(F)=\\lim_{r\\to\\infty}\\lim_{t\\to\\infty}t^{-1}\\log N_F(r,t)$, with the value $+\\infty$ allowed.",
+      "id": "full_shift_entropy",
+      "lean_fragment": "          (UniformEquicontinuous (fun k : ℕ => (F : X → X)^[k]) ∧\n            Dynamics.coverEntropy F univ = 0) ∨\n          ((∃ U ∈ 𝓤 X, ∀ x : X, ∀ V ∈ 𝓤 X, ∃ (y : X) (k : ℕ),\n            (x, y) ∈ V ∧ ((F : X → X)^[k] x, (F : X → X)^[k] y) ∉ U) ∧\n            Dynamics.coverEntropy F univ = ⊤))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Classify the finite monoids $M$ for which every unital monoid cellular automaton on the full shift $M^{\\mathbb{Z}^D}$, in every integer dimension $D\\ge 2$, either is equicontinuous with topological entropy zero or is sensitive to initial conditions with infinite topological entropy.",
+      "id": "dichotomy",
+      "lean_fragment": "          (UniformEquicontinuous (fun k : ℕ => (F : X → X)^[k]) ∧\n            Dynamics.coverEntropy F univ = 0) ∨\n          ((∃ U ∈ 𝓤 X, ∀ x : X, ∀ V ∈ 𝓤 X, ∃ (y : X) (k : ℕ),\n            (x, y) ∈ V ∧ ((F : X → X)^[k] x, (F : X → X)^[k] y) ∉ U) ∧\n            Dynamics.coverEntropy F univ = ⊤))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fd9922488171ed124a39fd356c8d22acb8b2db0f",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states a necessary and sufficient condition with both dynamical branches and their full shift entropies. It makes the finite monoid part of the authors’ classification question precise.",
+      "credit": "Niccolò Castronuovo, Alberto Dennunzio, Jarkko Kari and Luciano Margara posed the algebraic constraints question and proved the finite group case in Theorem Six. The Lean for Humans refutation of the preceding universal question supplies the two dimensional Boolean disjunction example.",
+      "motivation": "The paper asks which algebraic restrictions on the alphabet guarantee the higher dimensional entropy dichotomy. The classification determines exactly which finite monoids give the guarantee for every automaton that preserves multiplication and the identity configuration.",
+      "statement": "Classify the finite monoids $M$ for which every unital monoid cellular automaton on the full shift $M^{\\mathbb{Z}^D}$, in every integer dimension $D\\ge 2$, either is equicontinuous with topological entropy zero or is sensitive to initial conditions with infinite topological entropy.\n\nShow that a finite monoid has this property if and only if every element has a two-sided multiplicative inverse.",
+      "title": "Which finite monoids force the cellular automaton entropy dichotomy?"
+    },
+    "zh": {
+      "contribution": "冻结命题用每个元素都有双侧逆元给出充要条件，同时保留两种动力学结论及其在整个全移位上的熵值，精确表述原提问中的有限幺半群范围。",
+      "credit": "尼科洛·卡斯特罗诺沃、阿尔贝托·登农齐奥、亚尔科·卡里和卢恰诺·马尔加拉提出代数条件问题，并在定理六证明有限群情形。Lean for Humans 对前一个全称问题的形式化否证给出了二维布尔或元胞自动机。",
+      "motivation": "原论文追问字母表上的哪些代数条件能保证高维熵二分。本题刻画恰好哪些有限幺半群能使所有保持乘法与单位配置的元胞自动机都满足这项二分。",
+      "statement": "分类所有具有下述性质的有限幺半群 $M$。在每个整数维数 $D\\ge 2$ 上，全移位 $M^{\\mathbb{Z}^D}$ 的每个保单位元的幺半群元胞自动机，要么等度连续且拓扑熵为零，要么对初始条件敏感且拓扑熵为正无穷。\n\n证明一个有限幺半群具有该性质，当且仅当它的每个元素都有双侧乘法逆元。",
+      "title": "哪些有限幺半群能保证元胞自动机的熵二分？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080940-C864-FiniteMonoidCellularAutomataEntropyDichotomyClassification",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included and dimension one is excluded. Time zero is included in both dynamical tests and in traces. The trace at terminal time zero is defined, with entropy evaluated using the positive time tail.",
+    "correspondence": {
+      "conclusion": "The inverse condition is equivalent to the dichotomy holding for every eligible automaton in every eligible dimension. The two branches pair equicontinuity with zero and sensitivity with positive infinity.",
+      "correspondence": "Centered boxes yield a cofinal family of entourages by agreement. For a fixed box, its dynamical balls are trace classes on the full shift, so a minimal dynamical cover counts the same classes as the separated trace count in Proposition Three.",
+      "definitions": "Section Two fixes the product topology, positive translation, and finite local rule. Section Three fixes uniform equicontinuity and sensitivity, and Proposition Three expresses entropy by traces. Remark Three records the unit condition for monoids.",
+      "hypotheses": "The letter space is finite and discrete, with a monoid unit. Dimensions range over all integers at least two. The automaton is a continuous global monoid endomorphism with a finite rule, and it commutes with every translation.",
+      "reviewer": "site-review-F0lZpR8gZ8i6LaT20R3UjfMBZTINjspc7vPKrVuo8LU",
+      "scope": "This is the finite monoid part of the authors’ second clause. Their first clause, on the universal extension to all finite monoids, has a separate portal problem and refutation. Theorem Six supplies the finite group case.",
+      "source_statement": "The second clause of the second research direction in Section Nine, printed page thirty-two of the fixed preprint, asks which algebraic constraints force the dichotomy. The target gives the finite monoid classification under the two-sided inverse criterion."
+    },
+    "dependencies": "The Lean target imports Mathlib and states the proposition directly. The comparison uses Section Two, Section Three and Proposition Three, Theorem Six, and Remark Three of the original paper.",
+    "domains": "The finite alphabet may have one element and need not be commutative. The full shift is all functions from the integer lattice, and the local rule reads a finite set of lattice offsets.",
+    "nonvacuity": "Every monoid contains its identity, so the shift is nonempty. The identity automaton has a local rule with the origin as its window and meets the continuity, translation, multiplication, and unit requirements.",
+    "preparer": "site-publication-fd9922488171ed124a39fd356c8d22acb8b2db0f",
+    "reviewer": "site-review-F0lZpR8gZ8i6LaT20R3UjfMBZTINjspc7vPKrVuo8LU",
+    "source_sha256": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78",
+    "target_digest": "e3d537e35f9d3af27810da70bee07bfd552fbd55be3d0b12009b17fb78e9ca58"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Niccolò Castronuovo",
+      "Alberto Dennunzio",
+      "Jarkko Kari",
+      "Luciano Margara"
+    ],
+    "locator": "Section Nine, second research direction, second clause of the final sentence, printed page thirty-two.",
+    "path": "README.md",
+    "prior_credit": "The authors proved the full dichotomy for finite groups in Theorem Six. The accepted Lean proof for the preceding question supplied the two-dimensional Boolean disjunction automaton. The classification extends that construction to every finite monoid containing a nonunit.",
+    "revision": "fd9922488171ed124a39fd356c8d22acb8b2db0f",
+    "sha256": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78"
+  },
+  "source_digest": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78",
+  "sources": {
+    "README.md": {
+      "sha256": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Function Set\nopen scoped Topology Uniformity SetRel\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [Fintype A] [Monoid A],\n    (∀ a : A, ∃ b : A, a * b = 1 ∧ b * a = 1) ↔\n      (∀ (D : ℕ), 2 ≤ D →\n        letI : UniformSpace A := ⊥\n        let L := Fin D → ℤ\n        let X := L → A\n        ∀ F : X →* X,\n          (∃ (W : Finset L) (rule : (W → A) → A),\n            (F : X → X) = fun x z => rule (fun w => x (z + w.val))) →\n          Continuous (F : X → X) →\n          (∀ (u : L) (x : X), F (fun z => x (z + u)) = fun z => F x (z + u)) →\n          (UniformEquicontinuous (fun k : ℕ => (F : X → X)^[k]) ∧\n            Dynamics.coverEntropy F univ = 0) ∨\n          ((∃ U ∈ 𝓤 X, ∀ x : X, ∀ V ∈ 𝓤 X, ∃ (y : X) (k : ℕ),\n            (x, y) ∈ V ∧ ((F : X → X)^[k] x, (F : X → X)^[k] y) ∉ U) ∧\n            Dynamics.coverEntropy F univ = ⊤))\n",
+    "state": "preparing",
+    "target_digest": "e3d537e35f9d3af27810da70bee07bfd552fbd55be3d0b12009b17fb78e9ca58"
+  },
+  "target_id": "proposition"
+}

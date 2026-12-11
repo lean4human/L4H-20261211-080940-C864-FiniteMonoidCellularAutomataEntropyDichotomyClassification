@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton monoid and dimension two are included. The claim places no restriction on automata in dimension one.",
+      "clause": "classification",
+      "conclusion": "The displayed equivalence asserts both that all units force the dichotomy and that the universal dichotomy forces every element to be a unit.",
+      "definitions": "The witness must multiply to the unit on both sides in the original multiplication. This is the group condition without a separately chosen group law.",
+      "dependencies": "The source question is the second clause in Section Nine. Theorem Six provides the finite group implication in the paper.",
+      "hypotheses": "The alphabet is finite and unital. The dynamical side then considers each natural dimension at least two and every admissible automaton.",
+      "nonvacuity": "There are finite groups and finite monoids with nonunits. An identity automaton exists over every such alphabet in every eligible dimension.",
+      "quantifiers": "For each finite monoid the inverse test ranges over every element, with a single witness inverse allowed to depend on that element.",
+      "scope_and_credit": "The criterion is the proposed answer to the finite monoid classification. The four paper authors receive credit for the question and the group theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant identity configuration exists for every alphabet, including the singleton. Dimension two has two integer coordinates.",
+      "clause": "full_shift_and_alphabet",
+      "conclusion": "The domain and codomain of the global automaton are this same full shift with its original pointwise monoid structure.",
+      "definitions": "The bottom uniform structure on the alphabet is the discrete one. Its product on all configurations gives the prodiscrete topology, and multiplication is pointwise.",
+      "dependencies": "Section Two supplies the lattice, configurations, componentwise law, and topology. Each finite set of sites is contained in a centered box.",
+      "hypotheses": "The finite monoid has an identity, and the lattice consists of an integer coordinate for each index in the given finite dimension.",
+      "nonvacuity": "The identity of the alphabet defines a configuration on every lattice, so the full shift never has an empty domain.",
+      "quantifiers": "After a finite monoid is fixed, each dimension at least two uses the full space of functions from its integer lattice to the alphabet.",
+      "scope_and_credit": "The paper gives these definitions for group alphabets and uses the same full shift on finite monoids in the further work question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No bijectivity or surjectivity is imposed. A constant unit rule and a finite window of any admissible size are permitted.",
+      "clause": "unital_local_automaton",
+      "conclusion": "Section Two makes the finite local presentation equivalent to continuity and shift commutation. Recording both presentations gives the same class of maps.",
+      "definitions": "The Lean monoid homomorphism preserves pointwise products and the constant unit. The shift and local rule use the site plus the offset.",
+      "dependencies": "Section Two describes the finite rule and the shift sign. Remark Three explicitly requires preservation of the identity configuration for monoids.",
+      "hypotheses": "The target requires continuity, commutation with every lattice shift, and finite local presentation, in addition to the unital homomorphism.",
+      "nonvacuity": "The identity rule reads just the origin. Its global map satisfies the continuity, shift, multiplication, and unit hypotheses.",
+      "quantifiers": "The automaton is quantified globally. One finite window and one rule witness the presentation simultaneously at every site of every configuration.",
+      "scope_and_credit": "The global homomorphism condition extends the paper’s endomorphism convention from groups to unital monoids on the full shift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is included. Agreement on the boundary of a box is required by the strict distance test, and equal configurations have distance zero.",
+      "clause": "equicontinuity",
+      "conclusion": "The metric formulation in the source is equivalent to uniform equicontinuity of the iterate family in Lean.",
+      "definitions": "Distinct configurations have dyadic distance given by the first disagreement radius. Strict closeness at the radius scale is agreement on the entire centered box.",
+      "dependencies": "Sections Two and Three give the metric and the common tolerance definition. The equivalence uses the product uniformity and its box basis.",
+      "hypotheses": "The family consists of all forward iterates of the same admissible map on the product uniformity of the full shift.",
+      "nonvacuity": "Centered agreement relations are entourages and form a cofinal family, including on the singleton shift.",
+      "quantifiers": "For each positive output tolerance there is one input tolerance that works for all pairs of configurations and all nonnegative times.",
+      "scope_and_credit": "Uniform equicontinuity is the first dynamical property in the source. Its paired zero entropy value is recorded in the dichotomy clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is allowed. Choosing the input entourage inside the output entourage simply rules out time zero as a separating witness for that input.",
+      "clause": "sensitivity",
+      "conclusion": "The Lean entourage formulation states the same sensitivity as the source because the strict distance relations form a cofinal basis.",
+      "definitions": "An output pair outside the chosen entourage is a separated pair. For dyadic distance entourages this is the weak lower bound on output distance.",
+      "dependencies": "Section Three supplies the fixed separation scale. Section Two identifies the distance balls with centered box cylinders.",
+      "hypotheses": "Input pairs belong to a chosen entourage, which for a metric basis member imposes strict input closeness. The times are nonnegative.",
+      "nonvacuity": "The full shift contains the identity configuration. The singleton shift satisfies equicontinuity and has no separating pair.",
+      "quantifiers": "A single output separation scale is chosen first. For every base configuration and every input scale there exist a nearby configuration and an iterate.",
+      "scope_and_credit": "Sensitivity is the source’s second dynamical property, paired with infinite full shift entropy in the paper’s dichotomy.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terminal time zero gives a well-defined one-pattern trace. The time normalization is taken on the positive tail, and replacing terminal time by trace length leaves the limit unchanged.",
+      "clause": "full_shift_entropy",
+      "conclusion": "A minimal spanning cover at the box scale uses one representative per realized trace. A maximal separated set has the same size. Consequently cover entropy on the full shift has the trace value.",
+      "definitions": "The count is the number of different sequences of restrictions to the box. Each trace class is one ball for the finite time agreement relation.",
+      "dependencies": "Proposition Three establishes the inner limit by subadditivity and relates the counts to separated entropy. Centered boxes are cofinal among full shift entourages.",
+      "hypotheses": "The alphabet and each window are finite and the full shift is compact. The normalized time rate is taken along positive times.",
+      "nonvacuity": "There is at least one configuration and hence at least one realized trace. At fixed radius and terminal time only finitely many traces occur.",
+      "quantifiers": "For each fixed box the trace count ranges over all initial configurations and times from zero through the terminal time. The radius tends to infinity after the time limit.",
+      "scope_and_credit": "Entropy is taken on the full shift as in the paper. The source permits zero and positive infinity, represented by the corresponding Lean values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lowest dimension is two and both branches use all forward iterates. On a nonempty shift the two dynamical properties are mutually exclusive.",
+      "clause": "dichotomy",
+      "conclusion": "The pairings and the disjunction agree with Theorem Six. The classification asks for precisely the alphabets on which this property is universal.",
+      "definitions": "The first branch couples uniform equicontinuity with zero cover entropy. The second couples sensitivity with the top cover entropy value.",
+      "dependencies": "Theorem Six states the pairings for finite groups. Proposition Three and the metric-to-entourage correspondence identify the Lean predicates.",
+      "hypotheses": "Both branches use the same unital shift commuting map and the same full shift. No map may satisfy the property merely by having one of the two entropy values.",
+      "nonvacuity": "The identity automaton exhibits the first branch, including on a singleton alphabet. The target quantifies over all eligible maps over that alphabet.",
+      "quantifiers": "The disjunction must hold for each admissible map in each eligible dimension over an alphabet satisfying the inverse test.",
+      "scope_and_credit": "The four authors proved the finite group theorem. The fixed Boolean disjunction refutation addresses the preceding universal-extension question and provides related background.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e8b5687370456010fb479cd7c8ad30bd8779acfefd44dd33142326cf47cb8fd",
+  "repository": "lean4human/L4H-20261211-080940-C864-FiniteMonoidCellularAutomataEntropyDichotomyClassification",
+  "reviewer_operation": "site-review-F0lZpR8gZ8i6LaT20R3UjfMBZTINjspc7vPKrVuo8LU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The second clause of Section Nine’s second research direction independently asks which algebraic constraints force the higher dimensional dichotomy. The finite monoid classification retains the complete property for each alphabet, every dimension at least two, and every eligible unital map on the full shift. The audit covers the two-sided inverse equivalence, all cellular automaton hypotheses, both dynamical tests and their entropy values. Proposition Three matches the two entropy descriptions via finite window trace classes. The paper proves the group case and poses the constraints question without giving this classification. The fixed Boolean disjunction theorem refutes the distinct first clause about all finite monoids.",
+  "source_digest": "200ec9d24aa04af70b6ec9137ef5cb2f526be2fc2b8fb8b0d5ae4a94b8f85d78",
+  "target_id": "proposition"
+}
